@@ -28,6 +28,8 @@ Access defines out how accessible your new endpoint(s) will be for the data mode
   
 You can pass in a single definition for all crud endpoints or pass in array for each:
 ```
+'access' => null
+- OR Per CRUD - 
 'access' => [
     'create' => 'edit_users',
     'read'   => null,
