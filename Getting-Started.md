@@ -6,13 +6,13 @@ You must create a new plugin which will house all of your custom data model defi
 ## Default Config
 ```
 return [
-    'api_name' => 'war',
-    'api_prefix' => 'wp-json',
-    'admin_toolbar' => false,
-    'user_roles' => [],
-    'version' => 1,
-    'permalink' => '/posts/%postname%/',
-    'category_base' => 'category'
+    'api_name' => 'war', // This is the namespace
+    'api_prefix' => 'wp-json', // Used to do non-api requests, experimental
+    'admin_toolbar' => false, // Turn off admin toolbar when user is logged in
+    'user_roles' => [], // TODO: associate user roles that have access to this data / api
+    'version' => 1, // Version which comes after the namespace in URL route
+    'permalink' => '/posts/%postname%/', // permalink for return
+    'category_base' => 'category' // category base for api
 ];
 ```
 
@@ -21,8 +21,8 @@ To change the config just pass an array back to the `add_config` method.
 ```
 $war_api = new War_Api();
 $war_api->add_config( [ 
-    'api_prefix' => 'new_prefix',
     'api_name'   => 'new_name',
     'version'    => 1
 ]);
+// API endpoint will be /wp-json/new_name/1
 ```
