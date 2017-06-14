@@ -18,6 +18,7 @@ return [
 
 ## Changing The Config
 To change the config just pass an array back to the `add_config` method.
+This array only adjusts the default configurations specified, everything else will be left as default
 ```
 $war_api = new War_Api();
 $war_api->add_config( [ 
