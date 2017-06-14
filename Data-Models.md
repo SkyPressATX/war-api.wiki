@@ -20,6 +20,22 @@ A new data model structure:
 * __pre_return__ - 
   
 ## Access
+Access defines out how accessible your new endpoint(s) will be for the data model, it accepts
+* `null` - no validation
+* `false` - no current user needed, but nonce is (good for front end GET requests)
+* `true` - current user logged in and authenticated
+* user_cap (string) - using default WP capabilities to determine if user can access
+  
+You can pass in a single definition for all crud endpoints or pass in array for each:
+```
+'access' => [
+    'create' => 'edit_users',
+    'read'   => null,
+    'update' => true,
+    'delete' => 'edit_users',
+]
+```
+All endpoints created default to `false` for data models. 
 
 ## Params
 The __WAR API__ can detect & validate the following types:
