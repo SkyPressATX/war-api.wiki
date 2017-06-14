@@ -12,6 +12,7 @@ return [
     'user_roles' => [], // TODO: associate user roles that have access to this data / api
     'version' => 1, // Version which comes after the namespace in URL route
     'permalink' => '/posts/%postname%/', // permalink for return
+    'default_access' => false // Default Access level for each endpoint (including CRUD endpoints)
 ];
 ```
 
