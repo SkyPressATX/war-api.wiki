@@ -13,7 +13,7 @@ A new data model structure:
 ]
 ```  
 * __name__ - The name of your data model
-* __access__ - Access control for data model, accepted __null__, __true__, __false__
+* __access__ - Access control for data model, accepted __null__, __true__, __false__, __user_cap__ (string)
 * __params__ - Accepts string of `type` or an array with arguments
 * __assoc__ - 
 * __pre_data__ - 
