@@ -1,6 +1,6 @@
 Data Models are custom data that you can easily create and access via API. Creating a new data model is easy, and creation automatically creates all CRUD endpoints.
 
-## Defining a new model
+# Defining a new model
 A new data model structure:
 ```
 [
@@ -25,3 +25,9 @@ A new data model structure:
 
 ## Assoc
 
+# Initializing Data Model
+`$war_api` is defined in our custom plugin, see <https://github.com/SkyPressATX/war-api/wiki/Getting-Started>
+```
+// $models should be an array of data models
+$war_api->add_models( $models ); 
+```
