@@ -30,7 +30,6 @@ The __WAR API__ can detect & validate the following types:
 * date_time
 * bool
 * email
-* object
 * array
 
 ### Param Config Args
