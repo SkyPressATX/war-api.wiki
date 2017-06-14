@@ -16,4 +16,5 @@ With the newly introduced WP Rest API, we are creating the ability to turn WordP
 *  Easy Creation of Data Modules (with full CRUD capabilities) -- In Development
 All of this as the "boilerplate" code that you don't have to write. The WAR Framework is split up between two sections: The WAR API Plugin and The WAR Parent Theme.
 
+## Continue to Getting Started
 <https://github.com/SkyPressATX/war-api/wiki/Getting-Started>
