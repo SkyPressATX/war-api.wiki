@@ -7,7 +7,7 @@ You must create a new plugin which will house all of your custom data model defi
 ```
 return [
     'api_name' => 'war', // This is the namespace
-    'api_prefix' => 'wp-json', // Used to do non-api requests, experimental
+    'api_prefix' => 'wp-json', // Used to do api requests, experimental
     'admin_toolbar' => false, // Turn off admin toolbar when user is logged in
     'user_roles' => [], // TODO: associate user roles that have access to this data / api
     'version' => 1, // Version which comes after the namespace in URL route
@@ -24,5 +24,5 @@ $war_api->add_config( [
     'api_name'   => 'new_name',
     'version'    => 1
 ]);
-// API endpoint will be /wp-json/new_name/1
+// API endpoint will be /wp-json/new_name/v1
 ```
