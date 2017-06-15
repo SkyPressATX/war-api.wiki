@@ -40,5 +40,6 @@ This will return all humans, and include all associated pets that have the type 
 This will return all humans, and include all associated pets that have the type dog, as well as all associated cars that have the color red.   
 *(If you have multiple `many` associations, and do not specify the data model in your `sideSearch`, then the same filter will be applied to all `many` associations.)*
 
-Lastly, `sideSearch` can be used on an Individual Item to search through it's `many` associated data:   ```yourdomain.com/wp-json/hiroy/v1/humans/1?sideSearch=pets:type:eq:dog,cat:color:eq:red```   
+Lastly, `sideSearch` can be used on an Individual Item to search through it's `many` associated data:   
+```yourdomain.com/wp-json/hiroy/v1/humans/1?sideSearch=pets:type:eq:dog,cat:color:eq:red```   
 This will return a Human with `id` of 1, and include all associated pets that have the type dog, and all associated cars that have the color red.
