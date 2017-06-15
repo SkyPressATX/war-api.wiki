@@ -10,9 +10,21 @@ Your namespace is defined by your config as `/[api_name]/v[version]` so for exam
 ```
 to access my custom data models I'd use `mydomain.com/wp-json/hiroy/v1` 
 
-## Available URL Parameters for the Get All Endpoint
+## Get All versus Get One
+The WAR Framework automatically builds all of the CRUD Endpoints for each Data Model configured *(though really it should be CRRUD)*
+
+* __C__reate One
+* __R__ead All
+* __R__ead One
+* __U__pdate One
+* __D__elete One
+
+```yourdomain.com/wp-json/hiroy/v1/pets``` Will return an array of __All__ results of a the pets data model.   
+```yourdomain.com/wp-json/hiroy/v1/pets/1``` Where __1__ is the ID of the pet, will return an object for the pet with and ID of 1.
+
+## Available URL Parameters
 ### Filter   
-You can `filter` the results of a `get_all` Endpoint by using the `?filter` URL Param.   
+You can `filter` the results of the Read All Endpoint by using the `?filter` URL Param.   
 The syntax is colon separated: ```?filter=<param>:<comparator>:<value>```   
 Where `<comparator>` can be one of the following:
 
@@ -33,7 +45,7 @@ Example of `filter` URL Param
 This would return all pets who's `age` is greater than or equal to 2, and has the `color` of brown.
 
 ### Order
-You can change the results order of a `get_all` Endpoint by using the `?order` URL Param.   
+You can change the results order of the Read All Endpoint by using the `?order` URL Param.   
 Similar to the `?filter` Query, `?order` uses a colon separated syntax: ```?order=<param>:<direction>```   
 Where `<direction>` can be either `asc` or `desc`.   
 `order` is also an `array` type parameter, so you can structure your results based on multiple conditions:
@@ -60,9 +72,9 @@ This will return 2 pets, ordered by `age` descending, skipping the first 2 oldes
 * `?page=2&limit=10` evaluates to: Get results 11 - 20 results *(2 X 10 = 20)*
 
 ### SideLoad
-You can `sideLoad` associated data easily by just adding `sideLoad=true` into your query URL
+You can `sideLoad` associated data into the results of the Read All easily by just adding `sideLoad=true` into your query URL
 
-*Individual Items `sideLoad` associated data by default*
+*The Read One Endpoint will `sideLoad` associated data by default, manually passing `sideLoad` to `false` will prevent this on that request*
 
 For example if you have 2 data models, `pets`, and `humans` and wanted to load all pets belonging to all humans  
 ```yourdomain.com/wp-json/hiroy/v1/humans?sideLoad=true```   
