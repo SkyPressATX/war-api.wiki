@@ -9,7 +9,8 @@ A new data model structure:
     'params' => [],
     'assoc' => [],
     'pre_data' => [ $this, 'before_data_human_filter' ],
-    'pre_return' => [ $this, 'before_return_human' ],
+    'pre_return' => [ $this, 'before_return_human_filter' ],
+    'callback' => []
 ]
 ```  
 * __name__ - The name of your data model
@@ -18,6 +19,7 @@ A new data model structure:
 * __assoc__ - 
 * __pre_data__ - 
 * __pre_return__ - 
+* __callback__ - Allows for use of custom methods for each CRUD endpoint.
   
 ## Access
 Access defines out how accessible your new endpoint(s) will be for the data model, it accepts
@@ -66,6 +68,20 @@ Assoc or association associates one data model to the other it is an `array`
 * __data_model__ => (string) should match the name the data model you are building the relationship to
 * __relationship__ => (string) either `one` or `many` 
 * __param__ => (string) the parameter you want to bind to in that data model 
+
+## Callback *Advanced*
+Callback (array) allows for more flexibility in how each CRUD endpoint behaves. When declaring the callbacks for each CRUD Endpoint, any that are not declared will use the frameworks default method.
+
+*Note: Using your own method means you are responsible for handling all aspects of the data, including table creation and data association. It is generally better to use the `pre_data` and `pre_return` filters.*
+```
+'callback' => [
+    'create_item' => [custom_create_item_method],
+    'read_items'  => [custom_read_items_method],
+    'read_item'   => [custom_read_item_method],
+    'update_item' => [custom_update_item_method],
+    'delete_item' => [custom_delete_item_method]
+]
+```
 
 ## Data Model with Association Example
 In this model `items` we are associating it to `one` data model named `group` bound by `name`
