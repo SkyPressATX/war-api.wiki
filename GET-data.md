@@ -10,7 +10,56 @@ Your namespace is defined by your config as `/[api_name]/v[version]` so for exam
 ```
 to access my custom data models I'd use `mydomain.com/wp-json/hiroy/v1` 
 
-## SideLoad
+## Available URL Parameters for the Get All Endpoint
+### Filter   
+You can `filter` the results of a `get_all` Endpoint by using the `?filter` URL Param.   
+The syntax is colon separated: ```?filter=<param>:<comparator>:<value>```   
+Where `<comparator>` can be one of the following:
+
+* `gt` Greater Than
+* `gte` Greater Than or Equals
+* `lt` Less Than
+* `lte` Less Than or Equals
+* `eq` Equals
+* `neq` Does Not Equal
+* `like` Is Like
+* `nlike` Is Not Like
+
+`filter` is an `array` type parameter, so you can string your search together with a comma.   
+```?filter=<param>:<comparator>:<value>,<param>:<comparator>:<value>```   
+
+Example of `filter` URL Param   
+```yourdomain.com/wp-json/hiroy/v1/pets?filter=age:gte:2,color:eq:brown```   
+This would return all pets who's `age` is greater than or equal to 2, and has the `color` of brown.
+
+### Order
+You can change the results order of a `get_all` Endpoint by using the `?order` URL Param.   
+Similar to the `?filter` Query, `?order` uses a colon separated syntax: ```?order=<param>:<direction>```   
+Where `<direction>` can be either `asc` or `desc`.   
+`order` is also an `array` type parameter, so you can structure your results based on multiple conditions:
+
+Example of `order` URL Param   
+```yourdomain.com/wp-json/hiroy/v1/pets?order=age:desc,name:asc```   
+This would return all pets ordered first by `age` descending (oldest first), and then by `name` ascending (A - Z).
+
+### Limit
+The `limit` URL Param allows you to limit the number of returning results. By default, this is set at 10, however you can use the `limit` key in your custom configuration. Additionally you can directly pass in a `limit` value in your Query.
+
+Example of `limit` URL Param   
+```yourdomain.com/wp-json/hiroy/v1/pets?limit=2&order=age:desc```   
+This will return 2 pets, ordered by `age` descending (IE: the 2 oldest pets)
+
+### Page
+The `page` URL Param allows you to offset the results returned based on which "page" you wish to see. The default value for `page` is 1.   
+
+Example of `page` URL Param   
+```yourdomain.com/wp-json/hiroy/v1/pets?limit=2&order=age:desc&page=2```   
+This will return 2 pets, ordered by `age` descending, skipping the first 2 oldest pets.   
+* The logic for `page` is to offset the results based on `<page number> * <limit number>` 
+* `?page=1&limit=10` evaluates to: Get results 1 - 10 results *(1 X 10 = 10)*
+* `?page=2&limit=10` evaluates to: Get results 11 - 20 results *(2 X 10 = 20)*
+
+### SideLoad
 You can `sideLoad` associated data easily by just adding `sideLoad=true` into your query URL
 
 *Individual Items `sideLoad` associated data by default*
@@ -21,8 +70,8 @@ and you will get the full object for every pet that each human is associated wit
   
 This is similar to the default WordPress REST API `_embed`
 
-## SideSearch
-`sideSearch` is another URL parameter that you can add into your Query, it helps you search through your `many` type associated data.
+### SideSearch
+`sideSearch` is another URL parameter that you can add into your Query, it helps you search through your `many` type associated data. It's syntax is similar to the `filter` URL Param.
 
 *If `sideSearch` is used, `sideLoad` is automatically set as `true`. You don't have to pass both parameters together.*
 
