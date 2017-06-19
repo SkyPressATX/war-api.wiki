@@ -12,7 +12,9 @@ return [
     'user_roles' => [], // TODO: associate user roles that have access to this data / api
     'version' => 1, // Version which comes after the namespace in URL route
     'permalink' => '/posts/%postname%/', // permalink for return
-    'default_access' => false // Default Access level for each endpoint (including CRUD endpoints)
+    'default_access' => false // Default Access level for each endpoint (including CRUD endpoints),
+    'war_jwt_expire' => ( time() + ( DAY_IN_SECONDS * 30 ) ), // JSON Web Token will expire every 30 days
+    'isolate_user_data' => true // Only allow the user who created an item to see and edit that item
 ];
 ```
 
