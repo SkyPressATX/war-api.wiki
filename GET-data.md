@@ -19,7 +19,7 @@ The WAR Framework automatically builds all of the CRUD Endpoints for each Data M
 * **U**pdate One
 * **D**elete One
 
-```yourdomain.com/wp-json/hiroy/v1/pets``` Will return an array of __All__ results of a the pets data model.   
+```yourdomain.com/wp-json/hiroy/v1/pets``` Will return an array of __All__ results of the pets data model.   
 ```yourdomain.com/wp-json/hiroy/v1/pets/1``` Where __1__ is the ID of the pet, will return an object for the pet with and ID of 1.
 
 ## Available URL Parameters
