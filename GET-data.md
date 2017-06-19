@@ -13,11 +13,11 @@ to access my custom data models I'd use `mydomain.com/wp-json/hiroy/v1`
 ## Get All versus Get One
 The WAR Framework automatically builds all of the CRUD Endpoints for each Data Model configured *(though really it should be CRRUD)*
 
-* __C__reate One
-* __R__ead All
-* __R__ead One
-* __U__pdate One
-* __D__elete One
+* **C**reate One
+* **R**ead All
+* **R**ead One
+* **U**pdate One
+* **D**elete One
 
 ```yourdomain.com/wp-json/hiroy/v1/pets``` Will return an array of __All__ results of a the pets data model.   
 ```yourdomain.com/wp-json/hiroy/v1/pets/1``` Where __1__ is the ID of the pet, will return an object for the pet with and ID of 1.
