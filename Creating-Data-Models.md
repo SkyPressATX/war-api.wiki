@@ -4,16 +4,18 @@ Data Models are custom data that you can easily create and access via API. Creat
 A new data model structure:
 ```
 [
-    'name' => 'human',
-    'access' => null,
-    'params' => [],
-    'assoc' => [],
-    'pre_data' => [ $this, 'before_data_human_filter' ],
-    'pre_return' => [ $this, 'before_return_human_filter' ],
-    'callback' => []
+    'name'         => 'human',
+    'table_prefix' => 'human',
+    'access'       => null,
+    'params'       => [],
+    'assoc'        => [],
+    'pre_data'     => [ $this, 'before_data_human_filter' ],
+    'pre_return'   => [ $this, 'before_return_human_filter' ],
+    'callback'     => []
 ]
 ```  
 * __name__ - The name of your data model
+* __table_prefix__ - Overrides the default table prefix addition, which is the API name in the config
 * __access__ - Access control for data model, accepted __null__, __true__, __false__, __user_cap__ (string)
 * __params__ - Accepts string of `type` or an array with arguments
 * __assoc__ - 
