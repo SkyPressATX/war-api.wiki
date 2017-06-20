@@ -5,7 +5,7 @@ A new data model structure:
 ```
 [
     'name'         => 'human',
-    'table_prefix' => 'human',
+    'table_prefix' => 'human_',
     'access'       => null,
     'params'       => [],
     'assoc'        => [],
@@ -59,6 +59,7 @@ The __WAR API__ can detect & validate the following types:
 * `default` - set the default value to be sent to the API if one is not given
 * `required` - set whether or not the parameter is required
 * `options` - array of acceptable values for the parameter
+* `unique` - prevent multiple entries using the same identifier (creates a Primary Key for the table)
 
 ## Assoc
 Assoc or association associates one data model to the other it is an `array`
