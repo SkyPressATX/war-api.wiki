@@ -104,3 +104,8 @@ This will return all humans, and include all associated pets that have the type 
 Lastly, `sideSearch` can be used on an Individual Item to search through it's `many` associated data:   
 ```yourdomain.com/wp-json/hiroy/v1/humans/1?sideSearch=pets:type:eq:dog,cat:color:eq:red```   
 This will return a Human with `id` of 1, and include all associated pets that have the type dog, and all associated cars that have the color red.
+
+### SideLimit
+Similar to the available `limit` parameter, `sideLimit` provides a way for limiting the number of associated records returned.     
+```yourdomain.com/wp-json/hiroy/v1/humans?sideLoad=true&sideLimit=3```     
+This will return all humans, as well as up to 3 records from any `many` associated Data Models.
