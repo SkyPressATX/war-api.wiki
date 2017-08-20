@@ -66,11 +66,14 @@ Assoc or association associates one data model to the other it is an `array`
 ```
 [data_model] => [ 
     'assoc' => [relationship],
-    'bind'  => [param]
+    'bind'  => [param],
+    'match' => [param]
+]
 ```
 * __data_model__ => (string) should match the name the data model you are building the relationship to
-* __relationship__ => (string) either `one` or `many` 
-* __param__ => (string) the parameter you want to bind to in that data model 
+* __relationship__ => (string) either `one`, `many`, `mm` _(many to many)_ 
+* Bind __param__ => (string) the parameter you want to bind to in This data model
+* Match __param__ => (string) the parameter you want to match to in the associated data model
 
 ## Callback *Advanced*
 Callback (array) allows for more flexibility in how each CRUD endpoint behaves. When declaring the callbacks for each CRUD Endpoint, any that are not declared will use the frameworks default method.
@@ -87,23 +90,36 @@ Callback (array) allows for more flexibility in how each CRUD endpoint behaves. 
 ```
 
 ## Data Model with Association Example
-In this model `items` we are associating it to `one` data model named `group` bound by `name`
+The Owners model binds it's "name" to the Pets Model's "owner", and vice versa.     
+_Owners->name = Pets->owner AND Pets->owner = Owners->name_     
 ```
-[
-    'name' => 'items',
-    'access' => null,
+'owners' => [
+    'name' => 'owners',
     'params' => [
-        'group' => [
-            'type'     => 'string',
-            'required' => true,
-        ]
+        'name' => [ 'type' => 'string', 'required' => true, 'unique' => true ]
     ],
     'assoc' => [
-        'group' => [
-            'assoc' => 'one',
-            'bind'  => 'name'
+        'pets' => [
+            'assoc' => 'many',
+            'bind'  => 'name',
+            'match' => 'owner'
         ]
+    ]
 ],
+'pets' => [
+    'name' => 'pets',
+    'params' => [
+        'name' => [ 'type' => 'string', 'required' => true, 'unique' => true ],
+        'owner' => 'string'
+    ],
+    'assoc' => [
+        'owners' => [
+            'assoc' => 'one',
+            'bind'  => 'owner',
+            'match' => 'name'
+        ]
+    ]
+]
 ```
 
 # Initializing Data Model
