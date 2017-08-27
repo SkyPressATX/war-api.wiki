@@ -90,8 +90,8 @@ Callback (array) allows for more flexibility in how each CRUD endpoint behaves. 
 ```
 
 ## Data Model with Association Example
-The Owners model binds it's "name" to the Pets Model's "owner", and vice versa.     
-_Owners->name(bind) = Pets->owner(match) AND Pets->owner(bind) = Owners->name(match)       
+The Owners model binds it's "name" to the Pets Model's "owner", and vice versa.    
+_Owners->name(bind) = Pets->owner(match)_ AND _Pets->owner(bind) = Owners->name(match)_        
 ```
 'owners' => [
     'name' => 'owners',
