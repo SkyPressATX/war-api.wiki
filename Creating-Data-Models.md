@@ -62,7 +62,7 @@ The __WAR API__ can detect & validate the following types:
 * `unique` - prevent multiple entries using the same identifier (creates a Primary Key for the table)
 
 ## Assoc
-Assoc or association associates one data model to the other it is an `array`
+Assoc, or association, associates one data model to the other. It is an `array`
 ```
 [data_model] => [ 
     'assoc' => [relationship],
@@ -91,7 +91,7 @@ Callback (array) allows for more flexibility in how each CRUD endpoint behaves. 
 
 ## Data Model with Association Example
 The Owners model binds it's "name" to the Pets Model's "owner", and vice versa.     
-_Owners->name = Pets->owner AND Pets->owner = Owners->name_     
+_Owners->name(bind) = Pets->owner(match) AND Pets->owner(bind) = Owners->name(match)       
 ```
 'owners' => [
     'name' => 'owners',
