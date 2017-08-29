@@ -36,6 +36,10 @@ Where `<comparator>` can be one of the following:
 * `neq` Does Not Equal
 * `like` Is Like
 * `nlike` Is Not Like
+* `in` In
+* `nin` Not In
+* `null` Null
+* `nnull` Not Null
 
 `filter` is an `array` type parameter, so you can string your search together with a comma.   
 ```?filter=<param>:<comparator>:<value>,<param>:<comparator>:<value>```   
